@@ -1,0 +1,1465 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Finanzas Familia">
+  <title>Finanzas Familia Bello Tapia</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      line-height: 1.6;
+      color: #1a1a1a;
+      min-height: 100vh;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+    
+    .auth-container {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    
+    .auth-card {
+      background: white;
+      border-radius: 20px;
+      padding: 40px;
+      max-width: 400px;
+      width: 100%;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+    }
+    
+    .auth-logo {
+      text-align: center;
+      margin-bottom: 32px;
+    }
+    
+    .auth-logo h1 {
+      font-size: 28px;
+      font-weight: 700;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      margin-bottom: 8px;
+    }
+    
+    .auth-logo p {
+      color: #6b7280;
+      font-size: 14px;
+    }
+    
+    .main-app {
+      display: none;
+      padding: 20px;
+      padding-bottom: 80px;
+    }
+    
+    .container {
+      max-width: 1400px;
+      margin: 0 auto;
+      background: white;
+      border-radius: 16px;
+      padding: 20px;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+    }
+    
+    .header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 24px;
+      padding-bottom: 20px;
+      border-bottom: 2px solid #e5e7eb;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    
+    .header-title h1 {
+      font-size: 24px;
+      font-weight: 700;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    
+    .header-title p {
+      font-size: 13px;
+      color: #6b7280;
+    }
+    
+    .header-controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    
+    .user-badge {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 12px;
+      background: #f3f4f6;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 600;
+    }
+    
+    .online-indicator {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #10b981;
+    }
+    
+    select, input[type="text"], input[type="email"], input[type="password"], input[type="number"], input[type="date"], textarea {
+      width: 100%;
+      padding: 12px 14px;
+      border: 1.5px solid #d1d5db;
+      border-radius: 8px;
+      font-size: 14px;
+      font-family: inherit;
+      transition: all 0.2s;
+    }
+    
+    select:focus, input:focus, textarea:focus {
+      outline: none;
+      border-color: #667eea;
+      box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+    }
+    
+    button {
+      padding: 12px 20px;
+      background: white;
+      border: 1.5px solid #d1d5db;
+      border-radius: 8px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s;
+      font-family: inherit;
+      -webkit-tap-highlight-color: transparent;
+    }
+    
+    button:active {
+      transform: scale(0.98);
+    }
+    
+    button.primary {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: white;
+      border: none;
+    }
+    
+    button.primary:hover {
+      box-shadow: 0 4px 12px rgba(102, 126, 234, 0.4);
+    }
+    
+    button.secondary {
+      background: #10b981;
+      color: white;
+      border: none;
+    }
+    
+    button.danger {
+      background: #ef4444;
+      color: white;
+      border: none;
+    }
+    
+    button.small {
+      padding: 6px 12px;
+      font-size: 13px;
+    }
+    
+    .tabs {
+      display: flex;
+      gap: 4px;
+      border-bottom: 2px solid #e5e7eb;
+      margin-bottom: 24px;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+    
+    .tab {
+      background: none;
+      border: none;
+      border-bottom: 3px solid transparent;
+      padding: 10px 16px;
+      font-size: 14px;
+      font-weight: 600;
+      color: #6b7280;
+      cursor: pointer;
+      transition: all 0.2s;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    
+    .tab.active {
+      color: #667eea;
+      border-bottom-color: #667eea;
+    }
+    
+    .view {
+      display: none;
+    }
+    
+    .view.active {
+      display: block;
+    }
+    
+    .metrics {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+    
+    .metric {
+      background: linear-gradient(135deg, #f9fafb 0%, #f3f4f6 100%);
+      padding: 16px;
+      border-radius: 12px;
+      border: 1px solid #e5e7eb;
+    }
+    
+    .metric-label {
+      font-size: 11px;
+      color: #6b7280;
+      margin-bottom: 6px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+    
+    .metric-value {
+      font-size: 24px;
+      font-weight: 700;
+      color: #1a1a1a;
+    }
+    
+    .metric.highlight {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: white;
+    }
+    
+    .metric.highlight .metric-label,
+    .metric.highlight .metric-value {
+      color: white;
+    }
+    
+    .card {
+      background: white;
+      border: 1.5px solid #e5e7eb;
+      border-radius: 12px;
+      padding: 20px;
+      margin-bottom: 16px;
+    }
+    
+    .card h4 {
+      font-size: 16px;
+      font-weight: 700;
+      margin-bottom: 16px;
+      color: #1a1a1a;
+    }
+    
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+    
+    .form-field {
+      margin-bottom: 12px;
+    }
+    
+    .form-field label {
+      display: block;
+      font-size: 13px;
+      font-weight: 600;
+      color: #374151;
+      margin-bottom: 6px;
+    }
+    
+    .item-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 12px;
+      border-bottom: 1px solid #f3f4f6;
+      border-radius: 6px;
+      margin-bottom: 4px;
+    }
+    
+    .item-row:hover {
+      background: #f9fafb;
+    }
+    
+    .item-info {
+      flex: 1;
+      min-width: 0;
+    }
+    
+    .item-title {
+      font-weight: 600;
+      font-size: 14px;
+      margin-bottom: 2px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    
+    .item-meta {
+      font-size: 12px;
+      color: #6b7280;
+    }
+    
+    .item-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+    
+    .item-amount {
+      font-weight: 700;
+      font-size: 15px;
+    }
+    
+    .badge {
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: 6px;
+      font-size: 11px;
+      font-weight: 700;
+    }
+    
+    .badge-success {
+      background: #d1fae5;
+      color: #065f46;
+    }
+    
+    .badge-warning {
+      background: #fef3c7;
+      color: #92400e;
+    }
+    
+    .badge-danger {
+      background: #fee2e2;
+      color: #991b1b;
+    }
+    
+    .summary-box {
+      background: linear-gradient(135deg, #f9fafb 0%, #f3f4f6 100%);
+      border-radius: 12px;
+      padding: 20px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(100px, 1fr));
+      gap: 16px;
+      border: 1px solid #e5e7eb;
+    }
+    
+    .summary-item {
+      text-align: center;
+    }
+    
+    .summary-label {
+      font-size: 11px;
+      color: #6b7280;
+      margin-bottom: 6px;
+      font-weight: 600;
+    }
+    
+    .summary-value {
+      font-size: 20px;
+      font-weight: 700;
+    }
+    
+    .empty-state {
+      text-align: center;
+      padding: 40px 20px;
+      color: #9ca3af;
+      font-size: 14px;
+    }
+    
+    .alert {
+      padding: 12px;
+      border-radius: 8px;
+      margin-bottom: 16px;
+      display: flex;
+      align-items: start;
+      gap: 10px;
+      font-size: 13px;
+    }
+    
+    .alert-warning {
+      background: #fef3c7;
+      border: 1px solid #fbbf24;
+      color: #92400e;
+    }
+    
+    .alert-success {
+      background: #d1fae5;
+      border: 1px solid #10b981;
+      color: #065f46;
+    }
+    
+    .alert-info {
+      background: #dbeafe;
+      border: 1px solid #3b82f6;
+      color: #1e40af;
+    }
+    
+    .alert-icon {
+      font-size: 18px;
+    }
+    
+    .loading {
+      text-align: center;
+      padding: 60px 20px;
+    }
+    
+    .spinner {
+      border: 3px solid #f3f4f6;
+      border-top: 3px solid #667eea;
+      border-radius: 50%;
+      width: 40px;
+      height: 40px;
+      animation: spin 1s linear infinite;
+      margin: 0 auto 16px;
+    }
+    
+    @keyframes spin {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+    
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: white;
+      border-top: 1px solid #e5e7eb;
+      display: flex;
+      justify-content: space-around;
+      padding: 8px;
+      box-shadow: 0 -2px 10px rgba(0,0,0,0.1);
+      z-index: 100;
+    }
+    
+    .nav-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 8px 12px;
+      color: #6b7280;
+      font-size: 11px;
+      font-weight: 600;
+      cursor: pointer;
+      border-radius: 8px;
+      transition: all 0.2s;
+      flex: 1;
+      max-width: 80px;
+    }
+    
+    .nav-item.active {
+      color: #667eea;
+      background: #f3f4f6;
+    }
+    
+    .nav-icon {
+      font-size: 20px;
+      margin-bottom: 4px;
+    }
+    
+    @media (min-width: 768px) {
+      .container {
+        padding: 40px;
+      }
+      
+      .form-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+      
+      .bottom-nav {
+        display: none;
+      }
+      
+      .main-app {
+        padding-bottom: 20px;
+      }
+      
+      .header-title h1 {
+        font-size: 32px;
+      }
+      
+      .metric-value {
+        font-size: 32px;
+      }
+    }
+    
+    .config-section {
+      background: #f9fafb;
+      padding: 16px;
+      border-radius: 8px;
+      margin-bottom: 12px;
+    }
+    
+    .firebase-status {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 12px;
+      background: #f3f4f6;
+      border-radius: 8px;
+      margin-bottom: 16px;
+      font-size: 13px;
+    }
+    
+    .firebase-status.connected {
+      background: #d1fae5;
+      color: #065f46;
+    }
+    
+    .firebase-status.error {
+      background: #fee2e2;
+      color: #991b1b;
+    }
+  </style>
+</head>
+<body>
+  <!-- Pantalla de autenticación -->
+  <div id="auth-screen" class="auth-container">
+    <div class="auth-card">
+      <div class="auth-logo">
+        <h1>💰 Familia Bello Tapia</h1>
+        <p>Gestión inteligente de finanzas</p>
+      </div>
+      
+      <div id="firebase-check" class="firebase-status">
+        <div class="spinner" style="width: 20px; height: 20px; border-width: 2px;"></div>
+        <span>Verificando configuración...</span>
+      </div>
+      
+      <!-- Login Form -->
+      <div id="login-form">
+        <div class="form-field">
+          <label>Correo electrónico</label>
+          <input type="email" id="login-email" placeholder="tu@email.com" autocomplete="email">
+        </div>
+        <div class="form-field">
+          <label>Contraseña</label>
+          <input type="password" id="login-password" placeholder="••••••••" autocomplete="current-password">
+        </div>
+        <button class="primary" onclick="login()" style="width: 100%; margin-bottom: 16px;">
+          Iniciar sesión
+        </button>
+        <button onclick="showRegister()" style="width: 100%;">
+          Crear cuenta nueva
+        </button>
+      </div>
+      
+      <!-- Register Form -->
+      <div id="register-form" style="display: none;">
+        <div class="form-field">
+          <label>Nombre completo</label>
+          <input type="text" id="register-name" placeholder="Juan Bello">
+        </div>
+        <div class="form-field">
+          <label>Correo electrónico</label>
+          <input type="email" id="register-email" placeholder="tu@email.com" autocomplete="email">
+        </div>
+        <div class="form-field">
+          <label>Contraseña (mínimo 6 caracteres)</label>
+          <input type="password" id="register-password" placeholder="••••••••" autocomplete="new-password">
+        </div>
+        <button class="primary" onclick="register()" style="width: 100%; margin-bottom: 16px;">
+          Crear cuenta
+        </button>
+        <button onclick="showLogin()" style="width: 100%;">
+          Ya tengo cuenta
+        </button>
+      </div>
+      
+      <!-- Setup Instructions -->
+      <div id="setup-instructions" style="display: none;">
+        <div class="alert alert-info">
+          <span class="alert-icon">ℹ️</span>
+          <div>
+            <strong>Configuración necesaria</strong><br>
+            Para usar esta app necesitas configurar Firebase. Es gratis y toma 5 minutos.
+          </div>
+        </div>
+        
+        <div style="margin-top: 20px;">
+          <h4 style="font-size: 16px; font-weight: 700; margin-bottom: 12px;">📋 Instrucciones:</h4>
+          <ol style="padding-left: 20px; font-size: 14px; line-height: 1.8;">
+            <li>Ve a <a href="https://console.firebase.google.com" target="_blank" style="color: #667eea; font-weight: 600;">Firebase Console</a></li>
+            <li>Crea un nuevo proyecto llamado "Finanzas-Familia"</li>
+            <li>Activa "Authentication" → Email/Password</li>
+            <li>Activa "Realtime Database" → Modo prueba</li>
+            <li>En configuración del proyecto, copia las credenciales</li>
+            <li>Pégalas en el código de este HTML (línea 50-60)</li>
+          </ol>
+        </div>
+        
+        <button class="primary" onclick="location.reload()" style="width: 100%; margin-top: 20px;">
+          Ya configuré Firebase
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Aplicación principal -->
+  <div id="main-app" class="main-app">
+    <div class="container">
+      <div class="header">
+        <div class="header-title">
+          <h1>💰 Familia Bello Tapia</h1>
+          <p id="current-month-display">Mayo 2026</p>
+        </div>
+        <div class="header-controls">
+          <div class="user-badge">
+            <span class="online-indicator"></span>
+            <span id="user-name-display">Usuario</span>
+          </div>
+          <select id="month-selector" onchange="changeMonth()" class="small" style="width: auto;">
+            <option value="2026-05">Mayo 2026</option>
+            <option value="2026-04">Abril 2026</option>
+            <option value="2026-03">Marzo 2026</option>
+            <option value="2026-02">Febrero 2026</option>
+            <option value="2026-01">Enero 2026</option>
+          </select>
+          <button onclick="logout()" class="danger small">Salir</button>
+        </div>
+      </div>
+
+      <!-- Desktop tabs -->
+      <div class="tabs" style="display: none;" id="desktop-tabs">
+        <button class="tab active" onclick="switchView(0)">📊 Resumen</button>
+        <button class="tab" onclick="switchView(1)">📝 Presupuesto</button>
+        <button class="tab" onclick="switchView(2)">💳 Gastos</button>
+        <button class="tab" onclick="switchView(3)">📈 Análisis</button>
+      </div>
+
+      <div id="view-0" class="view active">
+        <div id="alerts-container"></div>
+        
+        <div class="metrics">
+          <div class="metric">
+            <div class="metric-label">Presupuesto</div>
+            <div class="metric-value" id="budget-total">Bs 0</div>
+          </div>
+          <div class="metric">
+            <div class="metric-label">Ejecutado</div>
+            <div class="metric-value" id="actual-total">Bs 0</div>
+          </div>
+          <div class="metric highlight">
+            <div class="metric-label">Balance</div>
+            <div class="metric-value" id="variance-total">Bs 0</div>
+          </div>
+          <div class="metric">
+            <div class="metric-label">% Ejecución</div>
+            <div class="metric-value" id="execution-percent">0%</div>
+          </div>
+        </div>
+
+        <div class="card">
+          <h4>🔥 Top gastos del mes</h4>
+          <div id="top-expenses"></div>
+        </div>
+
+        <div class="card">
+          <h4>📅 Actividad reciente</h4>
+          <div id="recent-activity"></div>
+        </div>
+      </div>
+
+      <div id="view-1" class="view">
+        <div class="card">
+          <h4>💵 Ingresos presupuestados</h4>
+          
+          <div class="form-grid">
+            <div class="form-field">
+              <label>Concepto</label>
+              <input type="text" id="budget-income-concept" placeholder="Ej: Salario">
+            </div>
+            <div class="form-field">
+              <label>Monto (Bs)</label>
+              <input type="number" id="budget-income-amount" placeholder="0" min="0" step="100">
+            </div>
+          </div>
+
+          <button class="primary" onclick="addBudgetIncome()" style="width: 100%;">➕ Agregar ingreso</button>
+          
+          <div style="margin-top: 20px;" id="budget-income-list"></div>
+        </div>
+
+        <div class="card">
+          <h4>💸 Gastos presupuestados</h4>
+          
+          <div class="form-grid">
+            <div class="form-field">
+              <label>Categoría</label>
+              <select id="budget-expense-category">
+                <option value="housing">Vivienda</option>
+                <option value="food">Alimentación</option>
+                <option value="transport">Transporte</option>
+                <option value="utilities">Servicios</option>
+                <option value="health">Salud</option>
+                <option value="other">Otros</option>
+              </select>
+            </div>
+            <div class="form-field">
+              <label>Monto (Bs)</label>
+              <input type="number" id="budget-expense-amount" placeholder="0" min="0" step="50">
+            </div>
+          </div>
+
+          <button class="primary" onclick="addBudgetExpense()" style="width: 100%;">➕ Agregar gasto</button>
+          
+          <div style="margin-top: 20px;" id="budget-expense-list"></div>
+        </div>
+
+        <div class="summary-box">
+          <div class="summary-item">
+            <div class="summary-label">Ingresos</div>
+            <div class="summary-value" id="budget-income-total">Bs 0</div>
+          </div>
+          <div class="summary-item">
+            <div class="summary-label">Gastos</div>
+            <div class="summary-value" id="budget-expense-total">Bs 0</div>
+          </div>
+          <div class="summary-item">
+            <div class="summary-label">Balance</div>
+            <div class="summary-value" id="budget-balance">Bs 0</div>
+          </div>
+        </div>
+      </div>
+
+      <div id="view-2" class="view">
+        <div class="card">
+          <h4>💵 Registrar ingreso</h4>
+          
+          <div class="form-grid">
+            <div class="form-field">
+              <label>Concepto</label>
+              <input type="text" id="actual-income-concept" placeholder="Ej: Salario Mayo">
+            </div>
+            <div class="form-field">
+              <label>Monto (Bs)</label>
+              <input type="number" id="actual-income-amount" placeholder="0" min="0" step="10">
+            </div>
+          </div>
+          
+          <div class="form-field">
+            <label>Fecha</label>
+            <input type="date" id="actual-income-date">
+          </div>
+
+          <button class="primary" onclick="addActualIncome()" style="width: 100%;">✅ Registrar ingreso</button>
+          
+          <div style="margin-top: 20px;" id="actual-income-list"></div>
+        </div>
+
+        <div class="card">
+          <h4>💸 Registrar gasto</h4>
+          
+          <div class="form-grid">
+            <div class="form-field">
+              <label>Concepto</label>
+              <input type="text" id="actual-expense-concept" placeholder="Ej: Supermercado">
+            </div>
+            <div class="form-field">
+              <label>Monto (Bs)</label>
+              <input type="number" id="actual-expense-amount" placeholder="0" min="0" step="10">
+            </div>
+          </div>
+          
+          <div class="form-grid">
+            <div class="form-field">
+              <label>Categoría</label>
+              <select id="actual-expense-category">
+                <option value="housing">Vivienda</option>
+                <option value="food">Alimentación</option>
+                <option value="transport">Transporte</option>
+                <option value="utilities">Servicios</option>
+                <option value="health">Salud</option>
+                <option value="other">Otros</option>
+              </select>
+            </div>
+            <div class="form-field">
+              <label>Fecha</label>
+              <input type="date" id="actual-expense-date">
+            </div>
+          </div>
+
+          <button class="primary" onclick="addActualExpense()" style="width: 100%;">✅ Registrar gasto</button>
+          
+          <div style="margin-top: 20px;" id="actual-expense-list"></div>
+        </div>
+
+        <div class="summary-box">
+          <div class="summary-item">
+            <div class="summary-label">Ingresos</div>
+            <div class="summary-value" id="actual-income-total">Bs 0</div>
+          </div>
+          <div class="summary-item">
+            <div class="summary-label">Gastos</div>
+            <div class="summary-value" id="actual-expense-total">Bs 0</div>
+          </div>
+          <div class="summary-item">
+            <div class="summary-label">Balance</div>
+            <div class="summary-value" id="actual-balance">Bs 0</div>
+          </div>
+        </div>
+      </div>
+
+      <div id="view-3" class="view">
+        <div class="card">
+          <h4>📊 Comparación por categoría</h4>
+          <div id="category-comparison"></div>
+        </div>
+
+        <div class="card">
+          <h4>🎯 Indicadores</h4>
+          <div class="metrics">
+            <div class="metric">
+              <div class="metric-label">Tasa ahorro</div>
+              <div class="metric-value" id="savings-rate">0%</div>
+            </div>
+            <div class="metric">
+              <div class="metric-label">Sobregasto</div>
+              <div class="metric-value" id="max-overspend" style="font-size: 16px;">-</div>
+            </div>
+            <div class="metric">
+              <div class="metric-label">Precisión</div>
+              <div class="metric-value" id="budget-accuracy">0%</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Navegación inferior (mobile) -->
+  <div class="bottom-nav" id="bottom-nav">
+    <div class="nav-item active" onclick="switchView(0)">
+      <div class="nav-icon">📊</div>
+      <div>Resumen</div>
+    </div>
+    <div class="nav-item" onclick="switchView(1)">
+      <div class="nav-icon">📝</div>
+      <div>Presupuesto</div>
+    </div>
+    <div class="nav-item" onclick="switchView(2)">
+      <div class="nav-icon">💳</div>
+      <div>Gastos</div>
+    </div>
+    <div class="nav-item" onclick="switchView(3)">
+      <div class="nav-icon">📈</div>
+      <div>Análisis</div>
+    </div>
+  </div>
+
+  <!-- Firebase SDK -->
+  <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-database-compat.js"></script>
+
+  <script>
+    // ========================================
+    // CONFIGURACIÓN DE FIREBASE
+    // ========================================
+    // IMPORTANTE: Reemplaza estos valores con los de tu proyecto Firebase
+    // Ve a: https://console.firebase.google.com
+    // 1. Crea un proyecto nuevo
+    // 2. Activa Authentication (Email/Password)
+    // 3. Activa Realtime Database (modo prueba)
+    // 4. Copia estos valores desde "Configuración del proyecto"
+    
+    const firebaseConfig = {
+      apiKey: "AIzaSyADgai5B3e7H2QtilScW_9N6GQNiEGOIkw",
+      authDomain: "finanzas-familia-bello-tapia.firebaseapp.com",
+      databaseURL: "https://finanzas-familia-bello-tapia-default-rtdb.firebaseio.com",
+      projectId: "finanzas-familia-bello-tapia",
+      storageBucket: "finanzas-familia-bello-tapia.firebasestorage.app",
+      messagingSenderId: "990857605217",
+      appId: "1:990857605217:web:d3eb9ae363b7ebf9e0ba20"
+    };
+
+    // ========================================
+    // NO MODIFIQUES NADA DEBAJO DE ESTA LÍNEA
+    // ========================================
+    
+    let app, auth, database, currentUser;
+    let currentMonth = '2026-05';
+    let familyData = {
+      months: {}
+    };
+    
+    const categoryNames = {
+      housing: 'Vivienda',
+      food: 'Alimentación',
+      transport: 'Transporte',
+      utilities: 'Servicios',
+      health: 'Salud',
+      other: 'Otros'
+    };
+
+    // Verificar configuración de Firebase
+    function checkFirebaseConfig() {
+      const statusEl = document.getElementById('firebase-check');
+      
+      if (firebaseConfig.apiKey === "TU_API_KEY_AQUI") {
+        statusEl.className = 'firebase-status error';
+        statusEl.innerHTML = '<span>⚠️</span><span>Firebase no configurado</span>';
+        document.getElementById('login-form').style.display = 'none';
+        document.getElementById('setup-instructions').style.display = 'block';
+        return false;
+      }
+      
+      try {
+        app = firebase.initializeApp(firebaseConfig);
+        auth = firebase.auth();
+        database = firebase.database();
+        
+        statusEl.className = 'firebase-status connected';
+        statusEl.innerHTML = '<span>✅</span><span>Conectado correctamente</span>';
+        
+        setTimeout(() => {
+          statusEl.style.display = 'none';
+        }, 2000);
+        
+        return true;
+      } catch (error) {
+        statusEl.className = 'firebase-status error';
+        statusEl.innerHTML = `<span>❌</span><span>Error: ${error.message}</span>`;
+        document.getElementById('login-form').style.display = 'none';
+        document.getElementById('setup-instructions').style.display = 'block';
+        return false;
+      }
+    }
+
+    // Inicializar
+    window.onload = function() {
+      if (!checkFirebaseConfig()) return;
+      
+      // Verificar si hay usuario logueado
+      auth.onAuthStateChanged(user => {
+        if (user) {
+          currentUser = user;
+          showMainApp();
+          loadFamilyData();
+        } else {
+          showAuthScreen();
+        }
+      });
+      
+      // Set default dates
+      const today = new Date().toISOString().split('T')[0];
+      document.getElementById('actual-income-date').value = today;
+      document.getElementById('actual-expense-date').value = today;
+      
+      // Responsive tabs
+      if (window.innerWidth >= 768) {
+        document.getElementById('desktop-tabs').style.display = 'flex';
+        document.getElementById('bottom-nav').style.display = 'none';
+      }
+    };
+
+    function showAuthScreen() {
+      document.getElementById('auth-screen').style.display = 'flex';
+      document.getElementById('main-app').style.display = 'none';
+    }
+
+    function showMainApp() {
+      document.getElementById('auth-screen').style.display = 'none';
+      document.getElementById('main-app').style.display = 'block';
+      document.getElementById('user-name-display').textContent = currentUser.displayName || currentUser.email;
+    }
+
+    function showLogin() {
+      document.getElementById('login-form').style.display = 'block';
+      document.getElementById('register-form').style.display = 'none';
+    }
+
+    function showRegister() {
+      document.getElementById('login-form').style.display = 'none';
+      document.getElementById('register-form').style.display = 'block';
+    }
+
+    async function login() {
+      const email = document.getElementById('login-email').value.trim();
+      const password = document.getElementById('login-password').value;
+      
+      if (!email || !password) {
+        alert('Por favor completa todos los campos');
+        return;
+      }
+      
+      try {
+        await auth.signInWithEmailAndPassword(email, password);
+      } catch (error) {
+        alert('Error al iniciar sesión: ' + error.message);
+      }
+    }
+
+    async function register() {
+      const name = document.getElementById('register-name').value.trim();
+      const email = document.getElementById('register-email').value.trim();
+      const password = document.getElementById('register-password').value;
+      
+      if (!name || !email || !password) {
+        alert('Por favor completa todos los campos');
+        return;
+      }
+      
+      if (password.length < 6) {
+        alert('La contraseña debe tener al menos 6 caracteres');
+        return;
+      }
+      
+      try {
+        const userCredential = await auth.createUserWithEmailAndPassword(email, password);
+        await userCredential.user.updateProfile({
+          displayName: name
+        });
+        
+        // Crear estructura inicial en la base de datos
+        await database.ref('familyData').set({
+          created: Date.now(),
+          members: {
+            [userCredential.user.uid]: {
+              name: name,
+              email: email,
+              joinedAt: Date.now()
+            }
+          },
+          months: {}
+        });
+        
+        alert('✅ ¡Cuenta creada correctamente! Ahora puedes iniciar sesión.');
+      } catch (error) {
+        alert('Error al crear cuenta: ' + error.message);
+      }
+    }
+
+    function logout() {
+      if (confirm('¿Cerrar sesión?')) {
+        auth.signOut();
+      }
+    }
+
+    function loadFamilyData() {
+      const familyRef = database.ref('familyData');
+      
+      familyRef.on('value', (snapshot) => {
+        const data = snapshot.val();
+        if (data) {
+          familyData = data;
+          if (!familyData.months) familyData.months = {};
+          if (!familyData.months[currentMonth]) {
+            familyData.months[currentMonth] = {
+              budgetIncome: [],
+              budgetExpenses: [],
+              actualIncome: [],
+              actualExpenses: []
+            };
+          }
+          updateUI();
+        }
+      });
+    }
+
+    function saveFamilyData() {
+      database.ref('familyData').update(familyData);
+    }
+
+    function getCurrentData() {
+      if (!familyData.months[currentMonth]) {
+        familyData.months[currentMonth] = {
+          budgetIncome: [],
+          budgetExpenses: [],
+          actualIncome: [],
+          actualExpenses: []
+        };
+      }
+      return familyData.months[currentMonth];
+    }
+
+    function changeMonth() {
+      currentMonth = document.getElementById('month-selector').value;
+      updateUI();
+    }
+
+    function switchView(index) {
+      document.querySelectorAll('.tab').forEach((tab, i) => {
+        tab.classList.toggle('active', i === index);
+      });
+      document.querySelectorAll('.view').forEach((view, i) => {
+        view.classList.toggle('active', i === index);
+      });
+      document.querySelectorAll('.nav-item').forEach((item, i) => {
+        item.classList.toggle('active', i === index);
+      });
+      
+      if (index === 0) updateSummary();
+      if (index === 1) renderBudget();
+      if (index === 2) renderActual();
+      if (index === 3) renderAnalysis();
+    }
+
+    function addBudgetIncome() {
+      const concept = document.getElementById('budget-income-concept').value.trim();
+      const amount = parseFloat(document.getElementById('budget-income-amount').value);
+      
+      if (!concept || !amount) {
+        alert('Completa todos los campos');
+        return;
+      }
+      
+      getCurrentData().budgetIncome.push({
+        concept,
+        amount,
+        id: Date.now(),
+        createdBy: currentUser.uid,
+        createdByName: currentUser.displayName || currentUser.email
+      });
+      
+      document.getElementById('budget-income-concept').value = '';
+      document.getElementById('budget-income-amount').value = '';
+      
+      saveFamilyData();
+    }
+
+    function deleteBudgetIncome(id) {
+      if (!confirm('¿Eliminar?')) return;
+      getCurrentData().budgetIncome = getCurrentData().budgetIncome.filter(i => i.id !== id);
+      saveFamilyData();
+    }
+
+    function addBudgetExpense() {
+      const category = document.getElementById('budget-expense-category').value;
+      const amount = parseFloat(document.getElementById('budget-expense-amount').value);
+      
+      if (!amount) {
+        alert('Ingresa un monto');
+        return;
+      }
+      
+      getCurrentData().budgetExpenses.push({
+        category,
+        amount,
+        id: Date.now(),
+        createdBy: currentUser.uid,
+        createdByName: currentUser.displayName || currentUser.email
+      });
+      
+      document.getElementById('budget-expense-amount').value = '';
+      
+      saveFamilyData();
+    }
+
+    function deleteBudgetExpense(id) {
+      if (!confirm('¿Eliminar?')) return;
+      getCurrentData().budgetExpenses = getCurrentData().budgetExpenses.filter(e => e.id !== id);
+      saveFamilyData();
+    }
+
+    function addActualIncome() {
+      const concept = document.getElementById('actual-income-concept').value.trim();
+      const amount = parseFloat(document.getElementById('actual-income-amount').value);
+      const date = document.getElementById('actual-income-date').value;
+      
+      if (!concept || !amount || !date) {
+        alert('Completa todos los campos');
+        return;
+      }
+      
+      getCurrentData().actualIncome.push({
+        concept,
+        amount,
+        date,
+        id: Date.now(),
+        createdBy: currentUser.uid,
+        createdByName: currentUser.displayName || currentUser.email
+      });
+      
+      document.getElementById('actual-income-concept').value = '';
+      document.getElementById('actual-income-amount').value = '';
+      
+      saveFamilyData();
+    }
+
+    function deleteActualIncome(id) {
+      if (!confirm('¿Eliminar?')) return;
+      getCurrentData().actualIncome = getCurrentData().actualIncome.filter(i => i.id !== id);
+      saveFamilyData();
+    }
+
+    function addActualExpense() {
+      const concept = document.getElementById('actual-expense-concept').value.trim();
+      const amount = parseFloat(document.getElementById('actual-expense-amount').value);
+      const category = document.getElementById('actual-expense-category').value;
+      const date = document.getElementById('actual-expense-date').value;
+      
+      if (!concept || !amount || !date) {
+        alert('Completa todos los campos');
+        return;
+      }
+      
+      getCurrentData().actualExpenses.push({
+        concept,
+        amount,
+        category,
+        date,
+        id: Date.now(),
+        createdBy: currentUser.uid,
+        createdByName: currentUser.displayName || currentUser.email
+      });
+      
+      document.getElementById('actual-expense-concept').value = '';
+      document.getElementById('actual-expense-amount').value = '';
+      
+      saveFamilyData();
+    }
+
+    function deleteActualExpense(id) {
+      if (!confirm('¿Eliminar?')) return;
+      getCurrentData().actualExpenses = getCurrentData().actualExpenses.filter(e => e.id !== id);
+      saveFamilyData();
+    }
+
+    function updateUI() {
+      renderBudget();
+      renderActual();
+      updateSummary();
+      renderAnalysis();
+    }
+
+    function renderBudget() {
+      const current = getCurrentData();
+      
+      const incomeList = document.getElementById('budget-income-list');
+      if (current.budgetIncome.length === 0) {
+        incomeList.innerHTML = '<div class="empty-state">💼 No hay ingresos</div>';
+      } else {
+        incomeList.innerHTML = current.budgetIncome.map(inc => `
+          <div class="item-row">
+            <div class="item-info">
+              <div class="item-title">${inc.concept}</div>
+              <div class="item-meta">${inc.createdByName || 'Usuario'}</div>
+            </div>
+            <div class="item-actions">
+              <span class="item-amount">Bs ${Math.round(inc.amount).toLocaleString()}</span>
+              <button class="danger small" onclick="deleteBudgetIncome(${inc.id})">🗑️</button>
+            </div>
+          </div>
+        `).join('');
+      }
+      
+      const expenseList = document.getElementById('budget-expense-list');
+      if (current.budgetExpenses.length === 0) {
+        expenseList.innerHTML = '<div class="empty-state">💸 No hay gastos</div>';
+      } else {
+        expenseList.innerHTML = current.budgetExpenses.map(exp => `
+          <div class="item-row">
+            <div class="item-info">
+              <div class="item-title">${categoryNames[exp.category] || exp.category}</div>
+              <div class="item-meta">${exp.createdByName || 'Usuario'}</div>
+            </div>
+            <div class="item-actions">
+              <span class="item-amount">Bs ${Math.round(exp.amount).toLocaleString()}</span>
+              <button class="danger small" onclick="deleteBudgetExpense(${exp.id})">🗑️</button>
+            </div>
+          </div>
+        `).join('');
+      }
+      
+      const totalIncome = current.budgetIncome.reduce((sum, i) => sum + i.amount, 0);
+      const totalExpense = current.budgetExpenses.reduce((sum, e) => sum + e.amount, 0);
+      
+      document.getElementById('budget-income-total').textContent = `Bs ${Math.round(totalIncome).toLocaleString()}`;
+      document.getElementById('budget-expense-total').textContent = `Bs ${Math.round(totalExpense).toLocaleString()}`;
+      document.getElementById('budget-balance').textContent = `Bs ${Math.round(totalIncome - totalExpense).toLocaleString()}`;
+    }
+
+    function renderActual() {
+      const current = getCurrentData();
+      
+      const incomeList = document.getElementById('actual-income-list');
+      if (current.actualIncome.length === 0) {
+        incomeList.innerHTML = '<div class="empty-state">💵 No hay ingresos</div>';
+      } else {
+        const sorted = [...current.actualIncome].sort((a, b) => new Date(b.date) - new Date(a.date));
+        incomeList.innerHTML = sorted.map(inc => `
+          <div class="item-row">
+            <div class="item-info">
+              <div class="item-title">${inc.concept}</div>
+              <div class="item-meta">${new Date(inc.date).toLocaleDateString('es-BO')} • ${inc.createdByName || 'Usuario'}</div>
+            </div>
+            <div class="item-actions">
+              <span class="item-amount" style="color: #059669;">+Bs ${Math.round(inc.amount).toLocaleString()}</span>
+              <button class="danger small" onclick="deleteActualIncome(${inc.id})">🗑️</button>
+            </div>
+          </div>
+        `).join('');
+      }
+      
+      const expenseList = document.getElementById('actual-expense-list');
+      if (current.actualExpenses.length === 0) {
+        expenseList.innerHTML = '<div class="empty-state">💸 No hay gastos</div>';
+      } else {
+        const sorted = [...current.actualExpenses].sort((a, b) => new Date(b.date) - new Date(a.date));
+        expenseList.innerHTML = sorted.map(exp => `
+          <div class="item-row">
+            <div class="item-info">
+              <div class="item-title">${exp.concept}</div>
+              <div class="item-meta">${new Date(exp.date).toLocaleDateString('es-BO')} • ${categoryNames[exp.category]} • ${exp.createdByName || 'Usuario'}</div>
+            </div>
+            <div class="item-actions">
+              <span class="item-amount">Bs ${Math.round(exp.amount).toLocaleString()}</span>
+              <button class="danger small" onclick="deleteActualExpense(${exp.id})">🗑️</button>
+            </div>
+          </div>
+        `).join('');
+      }
+      
+      const totalIncome = current.actualIncome.reduce((sum, i) => sum + i.amount, 0);
+      const totalExpense = current.actualExpenses.reduce((sum, e) => sum + e.amount, 0);
+      
+      document.getElementById('actual-income-total').textContent = `Bs ${Math.round(totalIncome).toLocaleString()}`;
+      document.getElementById('actual-expense-total').textContent = `Bs ${Math.round(totalExpense).toLocaleString()}`;
+      document.getElementById('actual-balance').textContent = `Bs ${Math.round(totalIncome - totalExpense).toLocaleString()}`;
+    }
+
+    function updateSummary() {
+      const current = getCurrentData();
+      
+      const budgetTotal = current.budgetExpenses.reduce((sum, e) => sum + e.amount, 0);
+      const actualTotal = current.actualExpenses.reduce((sum, e) => sum + e.amount, 0);
+      const variance = budgetTotal - actualTotal;
+      const executionPercent = budgetTotal > 0 ? Math.round((actualTotal / budgetTotal) * 100) : 0;
+      
+      document.getElementById('budget-total').textContent = `Bs ${Math.round(budgetTotal).toLocaleString()}`;
+      document.getElementById('actual-total').textContent = `Bs ${Math.round(actualTotal).toLocaleString()}`;
+      document.getElementById('variance-total').textContent = `Bs ${Math.round(variance).toLocaleString()}`;
+      document.getElementById('execution-percent').textContent = `${executionPercent}%`;
+      
+      const alertsContainer = document.getElementById('alerts-container');
+      alertsContainer.innerHTML = '';
+      
+      if (executionPercent > 90 && budgetTotal > 0) {
+        alertsContainer.innerHTML = `
+          <div class="alert alert-warning">
+            <span class="alert-icon">⚠️</span>
+            <div>Has usado el ${executionPercent}% del presupuesto mensual.</div>
+          </div>
+        `;
+      }
+      
+      const topExpenses = [...current.actualExpenses]
+        .sort((a, b) => b.amount - a.amount)
+        .slice(0, 5);
+      
+      const topContainer = document.getElementById('top-expenses');
+      if (topExpenses.length === 0) {
+        topContainer.innerHTML = '<div class="empty-state">Sin gastos</div>';
+      } else {
+        topContainer.innerHTML = topExpenses.map((exp, idx) => `
+          <div class="item-row">
+            <div class="item-info">
+              <div class="item-title">${idx + 1}. ${exp.concept}</div>
+              <div class="item-meta">${categoryNames[exp.category]}</div>
+            </div>
+            <span class="item-amount">Bs ${Math.round(exp.amount).toLocaleString()}</span>
+          </div>
+        `).join('');
+      }
+      
+      const allTransactions = [
+        ...current.actualIncome.map(i => ({...i, type: 'income', timestamp: new Date(i.date).getTime()})),
+        ...current.actualExpenses.map(e => ({...e, type: 'expense', timestamp: new Date(e.date).getTime()}))
+      ].sort((a, b) => b.timestamp - a.timestamp).slice(0, 8);
+      
+      const activityContainer = document.getElementById('recent-activity');
+      if (allTransactions.length === 0) {
+        activityContainer.innerHTML = '<div class="empty-state">Sin actividad</div>';
+      } else {
+        activityContainer.innerHTML = allTransactions.map(t => `
+          <div class="item-row">
+            <div class="item-info">
+              <div class="item-title">${t.concept}</div>
+              <div class="item-meta">${new Date(t.date).toLocaleDateString('es-BO')} • ${t.createdByName || 'Usuario'}</div>
+            </div>
+            <span class="item-amount" style="color: ${t.type === 'income' ? '#059669' : '#1a1a1a'};">${t.type === 'income' ? '+' : ''}Bs ${Math.round(t.amount).toLocaleString()}</span>
+          </div>
+        `).join('');
+      }
+    }
+
+    function renderAnalysis() {
+      const current = getCurrentData();
+      
+      const categories = [...new Set([...current.budgetExpenses.map(e => e.category)])];
+      const comparison = categories.map(cat => {
+        const budgeted = current.budgetExpenses.filter(e => e.category === cat).reduce((sum, e) => sum + e.amount, 0);
+        const actual = current.actualExpenses.filter(e => e.category === cat).reduce((sum, e) => sum + e.amount, 0);
+        const variance = budgeted - actual;
+        const percent = budgeted > 0 ? Math.round((actual / budgeted) * 100) : 0;
+        return { category: cat, budgeted, actual, variance, percent };
+      }).sort((a, b) => b.budgeted - a.budgeted);
+      
+      const comparisonContainer = document.getElementById('category-comparison');
+      if (comparison.length === 0) {
+        comparisonContainer.innerHTML = '<div class="empty-state">Sin datos</div>';
+      } else {
+        comparisonContainer.innerHTML = comparison.map(c => {
+          const barColor = c.variance >= 0 ? '#10b981' : '#ef4444';
+          return `
+            <div style="padding: 12px 0; border-bottom: 1px solid #f3f4f6;">
+              <div style="display: flex; justify-content: space-between; margin-bottom: 6px;">
+                <span style="font-weight: 600; font-size: 14px;">${categoryNames[c.category]}</span>
+                <span style="font-weight: 700; color: ${c.variance >= 0 ? '#059669' : '#dc2626'}; font-size: 14px;">${c.percent}%</span>
+              </div>
+              <div style="display: flex; justify-content: space-between; font-size: 12px; margin-bottom: 6px; color: #6b7280;">
+                <span>Bs ${Math.round(c.actual).toLocaleString()}</span>
+                <span>/ Bs ${Math.round(c.budgeted).toLocaleString()}</span>
+              </div>
+              <div style="width: 100%; height: 8px; background: #f3f4f6; border-radius: 4px; overflow: hidden;">
+                <div style="height: 100%; width: ${Math.min(c.percent, 100)}%; background: ${barColor}; border-radius: 4px;"></div>
+              </div>
+            </div>
+          `;
+        }).join('');
+      }
+      
+      const actualIncomeTotal = current.actualIncome.reduce((sum, i) => sum + i.amount, 0);
+      const actualExpenseTotal = current.actualExpenses.reduce((sum, e) => sum + e.amount, 0);
+      const savingsRate = actualIncomeTotal > 0 ? Math.round(((actualIncomeTotal - actualExpenseTotal) / actualIncomeTotal) * 100) : 0;
+      
+      document.getElementById('savings-rate').textContent = `${savingsRate}%`;
+      
+      const maxOverspend = comparison.filter(c => c.variance < 0).sort((a, b) => a.variance - b.variance)[0];
+      document.getElementById('max-overspend').textContent = maxOverspend ? (categoryNames[maxOverspend.category] || '-') : '-';
+      
+      const totalVariance = comparison.reduce((sum, c) => sum + Math.abs(c.variance), 0);
+      const totalBudget = comparison.reduce((sum, c) => sum + c.budgeted, 0);
+      const accuracy = totalBudget > 0 ? Math.round((1 - totalVariance / totalBudget) * 100) : 0;
+      document.getElementById('budget-accuracy').textContent = `${Math.max(accuracy, 0)}%`;
+    }
+  </script>
+</body>
+</html>
